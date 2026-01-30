@@ -1,0 +1,86 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Sales & Revenue Dashboard</h1>
+        <p class="text-muted">Overview of commercial performance and trends</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn btn-outline">Export PDF</button>
+        <button class="btn btn-primary">Download CSV</button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="card stat-card">
+        <div class="stat-icon bg-blue">
+            <lucide-angular [img]="dollarIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Total Revenue</span>
+            <h3>$8,450,000</h3>
+            <span class="trend up">
+                <lucide-angular [img]="trendingIcon" [size]="14"></lucide-angular>
+                12.5% vs last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon bg-teal">
+            <lucide-angular [img]="bagIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Orders</span>
+            <h3>12,450</h3>
+            <span class="trend up">
+                <lucide-angular [img]="trendingIcon" [size]="14"></lucide-angular>
+                8.2% vs last month
+            </span>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon bg-amber">
+            <lucide-angular [img]="usersIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Active Customers</span>
+            <h3>4,280</h3>
+            <span class="trend up">
+                <lucide-angular [img]="trendingIcon" [size]="14"></lucide-angular>
+                5.1% vs last month
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="card chart-container">
+        <div class="flex-between mb-4">
+            <h3>Revenue by Region</h3>
+        </div>
+        <apx-chart [series]="regionChartOptions.series" [chart]="regionChartOptions.chart"
+            [xaxis]="regionChartOptions.xaxis" [plotOptions]="regionChartOptions.plotOptions"
+            [colors]="regionChartOptions.colors">
+        </apx-chart>
+    </div>
+
+    <div class="card chart-container">
+        <div class="flex-between mb-4">
+            <h3>Top Products</h3>
+        </div>
+        <apx-chart [series]="productsChartOptions.series" [chart]="productsChartOptions.chart"
+            [xaxis]="productsChartOptions.xaxis" [plotOptions]="productsChartOptions.plotOptions"
+            [colors]="productsChartOptions.colors">
+        </apx-chart>
+    </div>
+
+    <div class="card chart-container full-width">
+        <div class="flex-between mb-4">
+            <h3>Sales Trend (2021-2022)</h3>
+        </div>
+        <apx-chart [series]="trendChartOptions.series" [chart]="trendChartOptions.chart"
+            [xaxis]="trendChartOptions.xaxis" [stroke]="trendChartOptions.stroke" [colors]="trendChartOptions.colors"
+            [dataLabels]="trendChartOptions.dataLabels">
+        </apx-chart>
+    </div>
+</div>

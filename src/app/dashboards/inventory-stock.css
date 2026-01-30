@@ -1,0 +1,70 @@
+.bg-red {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+.text-danger {
+    color: #ef4444;
+}
+
+.trend.danger {
+    color: #ef4444;
+}
+
+.select-sm {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px 0;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge.warning {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.badge.critical {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.badge.ok {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.text-primary {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}

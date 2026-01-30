@@ -1,0 +1,33 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Patient Adherence Dashboard</h1>
+        <p class="text-muted">Monitor medication adherence and missed dose trends</p>
+    </div>
+</div>
+
+<div class="grid-2-1">
+    <div class="card flex-center">
+        <div class="text-center w-full">
+            <h3>Overall Adherence Rate</h3>
+            <apx-chart [series]="adherenceOptions.series" [chart]="adherenceOptions.chart"
+                [plotOptions]="adherenceOptions.plotOptions" [labels]="adherenceOptions.labels"
+                [colors]="adherenceOptions.colors">
+            </apx-chart>
+            <div class="stat-pill success">78% Target Met</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Adherence by Age Group</h3>
+        <apx-chart [series]="ageOptions.series" [chart]="ageOptions.chart" [xaxis]="ageOptions.xaxis"
+            [colors]="ageOptions.colors">
+        </apx-chart>
+    </div>
+
+    <div class="card full-width">
+        <h3>Missed Doses Trend</h3>
+        <apx-chart [series]="doseTrendOptions.series" [chart]="doseTrendOptions.chart" [xaxis]="doseTrendOptions.xaxis"
+            [stroke]="doseTrendOptions.stroke" [colors]="doseTrendOptions.colors">
+        </apx-chart>
+    </div>
+</div>

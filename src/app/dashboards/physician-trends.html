@@ -1,0 +1,54 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Physician Prescription Trends</h1>
+        <p class="text-muted">Analyze prescribing patterns and key influencers</p>
+    </div>
+</div>
+
+<div class="grid-layout">
+    <div class="card item-1">
+        <h3>Prescription Trend</h3>
+        <apx-chart [series]="trendOptions.series" [chart]="trendOptions.chart" [xaxis]="trendOptions.xaxis"
+            [stroke]="trendOptions.stroke" [colors]="trendOptions.colors">
+        </apx-chart>
+    </div>
+
+    <div class="card item-2">
+        <h3>Drug Class Distribution</h3>
+        <apx-chart [series]="classOptions.series" [chart]="classOptions.chart" [labels]="classOptions.labels"
+            [colors]="classOptions.colors" [legend]="classOptions.legend">
+        </apx-chart>
+    </div>
+
+    <div class="card item-3">
+        <div class="flex-between mb-4">
+            <h3>Top Prescribing Doctors</h3>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Specialty</th>
+                    <th>Prescriptions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let doc of topDoctors">
+                    <td>{{ doc.name }}</td>
+                    <td>{{ doc.specialty }}</td>
+                    <td>{{ doc.prescriptions }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card item-4 bg-light">
+        <div class="flex-between mb-4">
+            <h3>Prescription Heatmap</h3>
+            <div class="map-placeholder">
+                <lucide-angular [img]="mapIcon" [size]="48" class="text-muted opacity-20"></lucide-angular>
+                <p class="text-muted text-xs">Regional Heatmap Insight</p>
+            </div>
+        </div>
+    </div>
+</div>

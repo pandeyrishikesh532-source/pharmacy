@@ -1,0 +1,53 @@
+.phase-pills {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.phase {
+    padding: 12px 24px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    flex: 1;
+    text-align: center;
+}
+
+.phase-1 {
+    background: #3b82f6;
+}
+
+.phase-2 {
+    background: #10b981;
+}
+
+.phase-3 {
+    background: #6366f1;
+}
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.font-bold {
+    font-weight: 600;
+}
+
+.mb-2 {
+    margin-bottom: 8px;
+}

@@ -1,0 +1,25 @@
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <lucide-angular [img]="dashboardIcon" [size]="24" class="text-white"></lucide-angular>
+    </div>
+    <span class="logo-text">PharmaAnalytics</span>
+  </div>
+
+  <nav class="menu">
+    <a *ngFor="let item of menuItems" 
+       [routerLink]="item.path" 
+       routerLinkActive="active" 
+       class="menu-item">
+      <lucide-angular [img]="item.icon" [size]="20"></lucide-angular>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="footer">
+    <a href="#" class="menu-item logout">
+      <lucide-angular [img]="logoutIcon" [size]="20"></lucide-angular>
+      <span>Logout</span>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+.text-center {
+    text-align: center;
+}
+
+.audit-stat {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.audit-stat h2 {
+    color: white;
+    margin: 0;
+}
+
+.audit-stat span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

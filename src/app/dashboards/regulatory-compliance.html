@@ -1,0 +1,53 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Regulatory Compliance Dashboard</h1>
+        <p class="text-muted">Monitor audits and adherence to regulations</p>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="card score-card">
+        <h3>Compliance Score</h3>
+        <apx-chart [series]="scoreOptions.series" [chart]="scoreOptions.chart" [plotOptions]="scoreOptions.plotOptions"
+            [labels]="scoreOptions.labels" [fill]="scoreOptions.fill" [stroke]="scoreOptions.stroke">
+        </apx-chart>
+        <p class="text-center text-muted">92% Compliance achieved this quarter</p>
+    </div>
+
+    <div class="card audits-card">
+        <div class="audit-stat">
+            <span class="text-muted">Pending Audits</span>
+            <h2>12</h2>
+        </div>
+        <div class="flex-between mb-4">
+            <h3>Non-Compliance Issues</h3>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Issue</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of issues">
+                    <td>{{ item.issue }}</td>
+                    <td>{{ item.location }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="item.status === 'Resolved' ? 'ok' : 'warning'">
+                            {{ item.status }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card full-width">
+        <h3>Issues Over Time</h3>
+        <apx-chart [series]="trendOptions.series" [chart]="trendOptions.chart" [xaxis]="trendOptions.xaxis"
+            [stroke]="trendOptions.stroke" [colors]="trendOptions.colors">
+        </apx-chart>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Inventory & Stock Dashboard</h1>
+        <p class="text-muted">Monitor warehouse levels and expiry alerts</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="card stat-card">
+        <div class="stat-icon bg-blue">
+            <lucide-angular [img]="packageIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Total SKUs</span>
+            <h3>3,200</h3>
+            <span class="trend">All active items</span>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon bg-red">
+            <lucide-angular [img]="alertIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Low Stock Items</span>
+            <h3 class="text-danger">45</h3>
+            <span class="trend danger">Action required</span>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon bg-teal">
+            <lucide-angular [img]="refreshIcon" [size]="24"></lucide-angular>
+        </div>
+        <div class="stat-content">
+            <span class="text-muted">Stock Turnover</span>
+            <h3>12.4x</h3>
+            <span class="trend up">Excellent efficiency</span>
+        </div>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="card chart-container">
+        <div class="flex-between mb-4">
+            <h3>Warehouse Stock Levels</h3>
+            <select class="select-sm">
+                <option>All Categories</option>
+            </select>
+        </div>
+        <apx-chart [series]="stockLevelsOptions.series" [chart]="stockLevelsOptions.chart"
+            [xaxis]="stockLevelsOptions.xaxis" [plotOptions]="stockLevelsOptions.plotOptions"
+            [colors]="stockLevelsOptions.colors" [legend]="stockLevelsOptions.legend">
+        </apx-chart>
+    </div>
+
+    <div class="card table-container">
+        <div class="flex-between mb-4">
+            <h3>Expiry Alerts</h3>
+            <a href="#" class="text-primary text-sm">View All</a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Batch No</th>
+                    <th>Medicine</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of expiryItems">
+                    <td>#{{ item.id }}</td>
+                    <td>{{ item.medicine }}</td>
+                    <td>{{ item.date }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="item.status.toLowerCase()">
+                            {{ item.status }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

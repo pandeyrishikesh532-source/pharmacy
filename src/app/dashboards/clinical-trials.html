@@ -1,0 +1,43 @@
+<div class="dashboard-header">
+    <div>
+        <h1>Clinical Trials Dashboard</h1>
+        <p class="text-muted">Track trial progress and patient enrollment</p>
+    </div>
+</div>
+
+<div class="phase-pills">
+    <div class="phase phase-1">Phase I: 14</div>
+    <div class="phase phase-2">Phase II: 22</div>
+    <div class="phase phase-3">Phase III: 8</div>
+</div>
+
+<div class="main-grid">
+    <div class="card">
+        <h3>Enrollment Progress</h3>
+        <div class="progress-section">
+            <div class="progress-item" *ngFor="let i of [1,2]">
+                <div class="flex-between mb-2">
+                    <span class="text-sm">Study {{i}} Enrollment</span>
+                    <span class="text-sm font-bold">75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width]="'75%'"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Site Performance</h3>
+        <apx-chart [series]="perfOptions.series" [chart]="perfOptions.chart" [xaxis]="perfOptions.xaxis"
+            [colors]="perfOptions.colors">
+        </apx-chart>
+    </div>
+
+    <div class="card full-width">
+        <h3>Adverse Events Trend</h3>
+        <apx-chart [series]="eventOptions.series" [chart]="eventOptions.chart" [xaxis]="eventOptions.xaxis"
+            [stroke]="eventOptions.stroke" [colors]="eventOptions.colors">
+        </apx-chart>
+    </div>
+</div>

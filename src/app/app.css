@@ -1,0 +1,4 @@
+/* Remove default Angular padding/margins */
+:host {
+    display: block;
+}
